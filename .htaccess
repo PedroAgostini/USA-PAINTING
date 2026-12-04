@@ -81,7 +81,7 @@ ErrorDocument 403 /404.html
   RewriteCond %{THE_REQUEST} \s/+index(\.html?)?[\s?] [NC]
   RewriteRule ^ / [R=301,L]
   # The 404 page has no address of its own
-  RewriteCond %{THE_REQUEST} \s/+404(\.html?)?/?[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+404/?[\s?] [NC]
   RewriteCond %{ENV:REDIRECT_STATUS} ^$
   RewriteRule ^ - [R=404,L]
   # /page.html goes to /page
@@ -126,7 +126,7 @@ ErrorDocument 403 /404.html
   </FilesMatch>
   # /clean-cache empties the browser cache of this site and is never stored
   <FilesMatch "^clean-cache\.html$">
-    Header always set Clear-Site-Data "\"cache\""
+    Header always set Clear-Site-Data '"cache"'
     Header set Cache-Control "no-store"
   </FilesMatch>
 
