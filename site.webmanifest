@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "USA Painting Group Inc.",
+  "short_name": "USA Painting",
+  "description": "Painting and carpentry for homes in Massachusetts, Rhode Island and New Hampshire.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#f4f3ef",
+  "theme_color": "#1c1815",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Free Estimate", "url": "/#estimate" },
+    { "name": "Contact Card", "url": "/redirect" }
+  ]
+}

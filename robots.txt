@@ -1,0 +1,5 @@
+# USA Painting Group Inc.
+User-agent: *
+Allow: /
+
+Sitemap: https://usapainting.escolats.com.br/sitemap.xml

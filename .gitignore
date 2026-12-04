@@ -1,0 +1,20 @@
+# Working files, not part of the site
+.impeccable/
+PRODUCT.md
+*.zip
+Thumbs.db
+.DS_Store
+
+# Layout studies and the files only they use
+v2-mytech/
+v3-radiology/
+assets/brand/apple-touch-icon.png
+assets/brand/favicon*
+assets/img/*.webp
+assets/fonts/archivo-*
+assets/fonts/geist-*
+assets/fonts/gloock-*
+assets/fonts/instrument-serif-*
+assets/fonts/libre-franklin-latin*
+assets/fonts/schibsted-grotesk-*
+assets/fonts/source-serif-4-*

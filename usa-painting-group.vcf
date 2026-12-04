@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;USA Painting Group Inc.;;;
+FN:USA Painting Group Inc.
+ORG:USA Painting Group Inc.
+X-ABShowAs:COMPANY
+TEL;TYPE=WORK,VOICE:+1-781-579-0011
+EMAIL;TYPE=INTERNET,WORK:usapaintinggroupinc@gmail.com
+URL:https://usapainting.escolats.com.br/
+ADR;TYPE=WORK:;;;Revere;MA;;USA
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/usapainting2020
+NOTE:Painting and carpentry in Massachusetts\, Rhode Island and New Hampshire. Free written estimate.
+END:VCARD

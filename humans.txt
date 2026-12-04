@@ -1,0 +1,28 @@
+/* TEAM */
+
+  Client: USA Painting Group Inc.
+  Founder: Stenio da Silva
+  Site: https://usapainting.escolats.com.br
+  Location: Revere, Massachusetts, USA
+  Phone: +1 (781) 579-0011
+  Contact: usapaintinggroupinc@gmail.com
+  Instagram: @usapainting2020
+
+  Design and development: Eu Sou TS
+  Site: https://eusouts.com.br/
+  Location: Brazil
+
+/* THANKS */
+
+  Project photos: supplied by USA Painting Group Inc.
+  Map: Esri, HERE, Garmin and OpenStreetMap contributors
+
+/* SITE */
+
+  Last update: 2026/12/04
+  Language: English (US)
+  Standards: HTML5, CSS3, ES2022
+  Pages: Home, Privacy Policy, Terms of Use, Contact Card (/redirect), 404
+  Components: Leaflet (service area map)
+  Fonts: Libre Caslon Text and Libre Franklin, self-hosted
+  Forms: Web3Forms

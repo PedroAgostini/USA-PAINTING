@@ -1,0 +1,144 @@
+# ==============================================================
+# USA Painting Group Inc. | Apache configuration
+# Address: https://usapainting.escolats.com.br (kept out of search engines, see section 9)
+# Pages, all without .html in the address bar:
+#   /  /privacy-policy  /terms-of-use  /redirect (contact card)  /clean-cache  and the 404
+# ==============================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp                .webp
+  AddType image/svg+xml             .svg
+  AddType image/x-icon              .ico
+  AddType font/woff2                .woff2
+  AddType text/javascript           .js
+  AddType application/json          .json
+  AddType text/plain                .txt
+  AddType application/xml           .xml
+  AddType text/vcard                .vcf
+  AddCharset UTF-8 .html .css .js .json .txt .xml .webmanifest .vcf
+</IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- 1. HTTPS (certificate renewal stays reachable) -----------
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # --- 2. No www ------------------------------------------------
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # --- 3. Short addresses ---------------------------------------
+  RewriteRule ^(estimate|free-estimate|get-an-estimate|quote|contact|contact-us)/?$ /#estimate [R=301,NC,NE,QSD,L]
+  RewriteRule ^(services|our-services)/?$ /#services [R=301,NC,NE,QSD,L]
+  RewriteRule ^(work|our-work|gallery|portfolio|projects)/?$ /#work [R=301,NC,NE,QSD,L]
+  RewriteRule ^(reviews|testimonials)/?$ /#reviews [R=301,NC,NE,QSD,L]
+  RewriteRule ^(about|about-us)/?$ /#about [R=301,NC,NE,QSD,L]
+  RewriteRule ^(service-area|areas)/?$ /#area [R=301,NC,NE,QSD,L]
+  RewriteRule ^faq/?$ /#faq [R=301,NC,NE,QSD,L]
+  RewriteRule ^(privacy|privacy-notice)/?$ /privacy-policy [R=301,NC,L]
+  RewriteRule ^(terms|terms-of-service|terms-and-conditions)/?$ /terms-of-use [R=301,NC,L]
+  RewriteRule ^(card|contact-card|links|link|bio|vcard)/?$ /redirect [R=301,NC,L]
+  RewriteRule ^(clear-cache|cache)/?$ /clean-cache [R=301,NC,L]
+
+  # --- 4. Antispam: bad bots, exploit probes and POST -----------
+  # The form posts to Web3Forms, never to this server
+  RewriteCond %{REQUEST_URI} !^/404\.html$
+  RewriteCond %{HTTP_USER_AGENT} (ahrefsbot|mj12bot|semrushbot|dotbot|petalbot|bytespider|blexbot|dataforseobot|serpstatbot|megaindex|zoominfobot|seekport|barkrowler|masscan|nikto|sqlmap|zgrab) [NC]
+  RewriteRule ^ - [F,L]
+  RewriteCond %{REQUEST_URI} !^/404\.html$
+  RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+  RewriteCond %{QUERY_STRING} (union.*select|concat\(|base64_encode|GLOBALS=|_REQUEST=) [NC]
+  RewriteRule !^404\.html$ - [F,L]
+  RewriteCond %{REQUEST_METHOD} ^(POST|PUT|DELETE|PATCH|TRACE)$
+  RewriteRule !^404\.html$ - [F,L]
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|phpmyadmin|administrator|cgi-bin)(/|$) - [R=404,NC,L]
+
+  # --- 5. Private files answer as if they did not exist ---------
+  # Dotfiles and dot folders, except .well-known
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+  # Working documents, backups and source files
+  RewriteRule \.(md|log|bak|old|orig|sql|sh|ps1|py|psd|ai|zip|rar)$ - [R=404,NC,L]
+  # Data files outside /assets
+  RewriteRule ^(?!assets/).*\.json$ - [R=404,NC,L]
+  # Layout studies that are not part of the site
+  RewriteRule ^(v1-reddot|v2-mytech|v3-radiology|shared)(/|$) - [R=404,NC,L]
+
+  # --- 6. Clean addresses: no .html in the address bar ----------
+  # /index and /index.html go to /
+  RewriteCond %{THE_REQUEST} \s/+index(\.html?)?[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  # The 404 page has no address of its own
+  RewriteCond %{THE_REQUEST} \s/+404(\.html?)?/?[\s?] [NC]
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^ - [R=404,L]
+  # /page.html goes to /page
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html?[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # /page/ goes to /page
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  # /page shows page.html and the address stays clean
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([^/.]+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # --- 7. Security ----------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always unset X-Powered-By
+  # Turn on once HTTPS has worked on the final domain for a while. It is hard to undo.
+  # Header always set Strict-Transport-Security "max-age=31536000"
+
+  # --- 8. Cache -------------------------------------------------
+  # Pages and text files are checked on every visit, so updates show at once
+  <FilesMatch "\.(html|txt|xml|webmanifest|vcf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Styles and scripts carry ?v= in the address. Change that number when you edit them.
+  <FilesMatch "\.(css|js|json)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # /clean-cache empties the browser cache of this site and is never stored
+  <FilesMatch "^clean-cache\.html$">
+    Header always set Clear-Site-Data "\"cache\""
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+
+  # --- 9. Search engines ----------------------------------------
+  # This address stays out of Google. On the final domain the rule does nothing.
+  <IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "escolats\.com\.br" STAGING
+    Header always set X-Robots-Tag "noindex, nofollow" env=STAGING
+  </IfModule>
+</IfModule>
+
+# --- 10. Compression --------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json application/xml text/plain text/vcard image/svg+xml
+</IfModule>
