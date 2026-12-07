@@ -1,7 +1,7 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-white.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-on-dark.svg">
   <img src="assets/brand/logo.svg" alt="USA Painting Group Inc." width="230">
 </picture>
 
@@ -141,10 +141,13 @@ Substitua em todos pelo domínio novo. No `.htaccess`, ele aparece só em um com
 
 | Cor | Código | Uso |
 | --- | --- | --- |
-| Ink | `#1c1815` | Fundos escuros e textos |
-| Paper | `#f4f3ef` | Fundos claros |
-| Wine | `#681933` | Ícones, links e mapa |
-| Coral | `#e88080` | Destaques e foco no teclado |
+| Navy | `#003064` | Seções escuras e botões secundários |
+| Deep navy | `#002252` | Rodapé, cartões nas seções escuras e textos |
+| Red | `#d00101` | Botões principais, marcadores e mapa |
+| Light red | `#ff6b6b` | Detalhes e foco no teclado sobre o azul |
+| Paper | `#f4f5f8` | Fundos claros |
+
+As cores saem da logo colorida. `assets/brand/logo.svg` é a versão para fundo claro e `logo-on-dark.svg` tem um contorno branco para fundos azuis e fotos.
 
 **Fontes:** Libre Caslon Text nos títulos e Libre Franklin nos textos.
 

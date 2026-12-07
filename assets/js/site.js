@@ -385,10 +385,10 @@
         polys.forEach(p => holes.push(p[0].map(([x, y]) => [y, x])));
       });
       L.polygon([[[85, -179], [85, 179], [-85, 179], [-85, -179]], ...holes], {
-        stroke: false, fillColor: '#f4f3ef', fillOpacity: 0.72, interactive: false
+        stroke: false, fillColor: '#f4f5f8', fillOpacity: 0.72, interactive: false
       }).addTo(map);
       const g = L.geoJSON(geo, {
-        style: { color: '#681933', weight: 2.5, fillColor: '#681933', fillOpacity: 0.12 },
+        style: { color: '#d00101', weight: 2.5, fillColor: '#d00101', fillOpacity: 0.1 },
         onEachFeature: (f, layer) => {
           layers[f.properties.code] = layer;
           layer.bindTooltip(f.properties.name, { sticky: true, className: 'area__tip', direction: 'top' });
